@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@theme{--color-bg:#101012;--color-side:#191619;--color-card:#211B20;--color-raised:#292027;--color-pink:#E88EAF;--color-soft:#F4B6C9;--color-rose:#C66B91;--color-ink:#F3EDF0;--color-dim:#A99DA5;--color-line:#382B34;--color-muted:#30252D;--font-sans:Manrope,sans-serif;--font-serif:"Playfair Display",serif;--font-mono:"JetBrains Mono",monospace}
+body{background:#101012;color:#F3EDF0;font-family:var(--font-sans)}
+h1{font:600 2rem var(--font-serif)} h2{font-weight:800;margin-bottom:.5rem}
+@layer components{
+.card{@apply bg-card border border-line rounded-2xl p-5}
+.btn{@apply bg-pink text-bg font-semibold rounded-xl px-4 py-2 cursor-pointer hover:bg-soft disabled:opacity-40 inline-block}
+.ghost{@apply border border-line rounded-xl px-4 py-2 cursor-pointer hover:border-rose inline-block}
+.field{@apply bg-raised border border-line rounded-xl px-3 py-2 max-w-full}
+}
+:focus-visible{outline:2px solid #F4B6C9;outline-offset:2px}
+
+/* Glass layers: cards, navigation and floating panels each get their own depth */
+.glass,.card{background:rgba(33,27,32,.62);backdrop-filter:blur(18px);border:1px solid rgba(232,142,175,.18);box-shadow:inset 0 1px 0 rgba(244,182,201,.08),0 12px 32px rgba(0,0,0,.28)}
+.card{transition:border-color .3s,transform .3s} .card:hover{border-color:rgba(232,142,175,.38)}
+.nav-glass{background:rgba(25,22,25,.72);backdrop-filter:blur(24px)}
+.label{font:600 .72rem var(--font-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--color-rose)}
+
+.wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(60% 50% at 80% 10%,rgba(198,107,145,.2),transparent),radial-gradient(50% 50% at 10% 90%,rgba(232,142,175,.12),transparent)}
+.wall>div,.wall>span{position:absolute;opacity:.34;animation:bob ease-in-out infinite alternate;will-change:transform}
+.wall>.float-x{animation-name:slide}
+.brick{min-width:44px;padding:6px 10px;margin-top:4px;text-align:center;font:12px var(--font-mono);border:1px solid #E88EAF;border-radius:8px;background:linear-gradient(135deg,rgba(244,182,201,.22),rgba(41,32,39,.3));box-shadow:0 0 18px rgba(232,142,175,.25)}
+.bar{min-width:16px;padding:0;transform-origin:bottom;animation:grow 5s ease-in-out infinite alternate}
+.symbol{font:22px var(--font-mono);color:#F4B6C9}
+.glow{animation:glow 5s ease-in-out infinite}
+.ribbon{position:absolute;inset:0;width:120%;height:100%;fill:none;stroke:#E88EAF;stroke-width:1.5;opacity:.22;animation:slide 22s ease-in-out infinite alternate}
+.petal,.spark{position:absolute;top:-20px;width:10px;height:15px;border-radius:100% 0 100% 0;background:#F4B6C9;opacity:.3;animation:fall linear infinite}
+.spark{width:3px;height:3px;border-radius:50%;opacity:.6}
+@keyframes bob{from{transform:translateY(-14px)}to{transform:translateY(16px)}}
+@keyframes slide{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes grow{to{transform:scaleY(.55)}}
+@keyframes glow{50%{opacity:.35}}
+@keyframes fall{to{transform:translate(70px,105vh) rotate(320deg)}}
+.still .wall *{animation-play-state:paused!important}
+@media (max-width:700px){.wall .extra,.wall i:nth-of-type(n+7){display:none}.wall>div{opacity:.18}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal,.spark{display:none}}
+
+/* Finishing touches */
+.page{animation:rise .45s ease backwards}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+h1{letter-spacing:-.01em}
+.btn{transition:background .2s,box-shadow .2s,transform .2s} .btn:hover{box-shadow:0 6px 24px rgba(232,142,175,.3);transform:translateY(-1px)}
+.ghost{transition:border-color .2s,background .2s} .ghost:hover{background:rgba(48,37,45,.6)}
+.field:focus{border-color:var(--color-rose)}
+html{scrollbar-color:#382B34 #101012} aside{scrollbar-width:thin}
+.wall>div,.wall>span{opacity:.5}
+.wall .app-dim{opacity:.3}
+@media (max-width:1023px){.wall>div{opacity:.14}.wall .extra{display:none}}
+.wall.quiet>div,.wall.quiet>span{opacity:.18}

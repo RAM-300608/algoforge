@@ -1,0 +1,31 @@
+{
+ "name": "algoforge",
+ "private": true,
+ "version": "0.1.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "tsc --noEmit && vite build",
+  "test": "node --experimental-strip-types test.ts"
+ },
+ "dependencies": {
+  "@monaco-editor/react": "4.6.0",
+  "react": "18.3.1",
+  "react-dom": "18.3.1",
+  "react-router-dom": "7.18.7",
+  "lucide-react": "0.468.0",
+  "recharts": "2.15.0"
+ },
+ "devDependencies": {
+  "vite": "6.4.6",
+  "@vitejs/plugin-react": "4.3.4",
+  "typescript": "5.7.2",
+  "tailwindcss": "4.3.5",
+  "@tailwindcss/vite": "4.3.5",
+  "@types/react": "18.3.18",
+  "@types/react-dom": "18.3.5"
+ },
+ "overrides": {
+  "dompurify": "3.5.1"
+ }
+}
